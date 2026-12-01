@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rifa Premium | Concorra a uma cesta natalina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent-gold: #fbbf24;
+            --accent-hover: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: #334155;
+            --border-color: #475569;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Header / Prêmio */
+        .prize-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .prize-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .prize-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* Card Preview */
+        .card-preview {
+            background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card-preview:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .chip {
+            width: 45px;
+            height: 32px;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            border-radius: 6px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .chip::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            border: 1px solid rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        .card-number {
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .card-name {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            max-width: 60%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-exp {
+            font-size: 0.9rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .card-brand {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        /* Form Section */
+        .form-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .ticket-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px dashed var(--accent-gold);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .ticket-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .ticket-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-hover));
+            color: #000;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .status-msg {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .status-msg.success { color: var(--success); display: block; }
+        .status-msg.error { color: var(--error); display: block; }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .secure-badge svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--success);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="prize-header">
+            <h1>🎟️ Rifa Premium</h1>
+            <p>Concorra a uma cesta natalina ESPECIAL</p>
+        </div>
+
+        <!-- Card Preview -->
+        <div class="card-preview">
+            <div class="card-brand">VISA</div>
+            <div class="chip"></div>
+            <div class="card-number" id="cardNumberDisplay">•••• •••• •••• ••••</div>
+            <div class="card-footer">
+                <div class="card-name" id="cardNameDisplay">NOME DO TITULAR</div>
+                <div class="card-exp" id="cardExpDisplay">MM/AA</div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-card">
+            <div class="ticket-info">
+                <div>
+                    <div class="ticket-label">Bilhete Único</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted)">Sorteio em 20/12/2026</div>
+                </div>
+                <div class="ticket-value">R$ 1,50</div>
+            </div>
+
+            <form id="rifaForm">
+                <div class="form-group">
+                    <label for="name">Nome do Titular</label>
+                    <input type="text" id="name" placeholder="Como está no cartão" required autocomplete="cc-name">
+                </div>
+
+                <div class="form-group">
+                    <label for="cardNumber">Número do Cartão</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" required autocomplete="cc-number">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiry">Validade</label>
+                        <input type="text" id="expiry" placeholder="MM/AA" maxlength="5" inputmode="numeric" required autocomplete="cc-exp">
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="password" id="cvv" placeholder="•••" maxlength="4" inputmode="numeric" required autocomplete="cc-csc">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Seu E-mail</label>
+                    <input type="email" id="email" placeholder="Para receber o comprovante" required autocomplete="email">
+                </div>
+
+                <button type="submit" class="submit-btn">Garantir Bilhete por R$ 1,50</button>
+                
+                <div id="statusMsg" class="status-msg"></div>
+
+                <div class="secure-badge">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.03-1.01-.9-4-2.5-4-1.17 0-1.88.7-2.5 2.1-.62-1.4-1.33-2.1-2.5-2.1-1.61 0-2.47 2.99-2.5 4h7z"/></svg>
+                    Conexão Segura e Criptografada
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const cardNumberInput = document.getElementById('cardNumber');
+        const expiryInput = document.getElementById('expiry');
+        const nameInput = document.getElementById('name');
+        
+        const numberDisplay = document.getElementById('cardNumberDisplay');
+        const nameDisplay = document.getElementById('cardNameDisplay');
+        const expDisplay = document.getElementById('cardExpDisplay');
+
+        // Formatação Automática
+        cardNumberInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            let formatted = value.match(/.{1,4}/g)?.join(' ') || '';
+            e.target.value = formatted;
+            numberDisplay.textContent = formatted || '•••• •••• •••• ••••';
+        });
+
+        expiryInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 3) value = value.slice(0, 2) + '/' + value.slice(2);
+            e.target.value = value;
+            expDisplay.textContent = value || 'MM/AA';
+        });
+
+        nameInput.addEventListener('input', (e) => {
+            nameDisplay.textContent = e.target.value.toUpperCase() || 'NOME DO TITULAR';
+        });
+
+        // Envio
+        document.getElementById('rifaForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const dados = {
+                nome: nameInput.value,
+                numeroCartao: cardNumberInput.value.replace(/\s/g, ''),
+                validade: expiryInput.value,
+                cvv: document.getElementById('cvv').value,
+                email: document.getElementById('email').value,
+                bilhete: 42,
+                valor: 25.00
+            };
+
+            const statusMsg = document.getElementById('statusMsg');
+            statusMsg.textContent = '⏳ Processando pagamento...';
+            statusMsg.style.display = 'block';
+            statusMsg.style.color = 'var(--text-muted)';
+
+            fetch('http://localhost:3000/api/rifa', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dados)
+            })
+            .then(res => res.json())
+            .then(data => {
+                statusMsg.textContent = '✅ Bilhete garantido! Verifique seu e-mail.';
+                statusMsg.className = 'status-msg success';
+                e.target.reset();
+                numberDisplay.textContent = '•••• •••• •••• ••••';
+                nameDisplay.textContent = 'NOME DO TITULAR';
+                expDisplay.textContent = 'MM/AA';
+            })
+            .catch(err => {
+                statusMsg.textContent = '❌ Erro na conexão. Tente novamente.';
+                statusMsg.className = 'status-msg error';
+            });
+        });
+    </script>
+</body>
+</html>
