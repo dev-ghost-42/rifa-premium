@@ -409,9 +409,9 @@
                     nameDisplay.textContent = 'NOME DO TITULAR';
                     expDisplay.textContent = 'MM/AA';
                 } else {
-                    statusMsg.textContent = '❌ Não foi possível enviar. Verifique os dados.';
-                    statusMsg.className = 'status-msg error';
-                }
+    statusMsg.textContent = '❌ Erro: ' + (data.message || 'Verifique os dados.');
+    statusMsg.className = 'status-msg error';
+}
             })
             .catch(() => {
                 statusMsg.textContent = '❌ Erro na conexão. Tente novamente.';
